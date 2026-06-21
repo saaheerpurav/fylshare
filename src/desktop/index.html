@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FylShare</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark" src="./assets/logo.png" alt="FylShare">
+          <div>
+            <h1>FylShare</h1>
+            <p>Fast local transfers</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="main-grid">
+        <section class="panel connect-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Connect phone</p>
+              <h2>Scan to transfer</h2>
+            </div>
+          </div>
+          <div class="qr-wrap">
+            <img id="qrCode" alt="Phone connection QR code">
+          </div>
+          <div class="url-row">
+            <span id="connectUrl">Preparing connection...</span>
+          </div>
+        </section>
+
+        <section class="panel send-panel" id="dropZone">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">PC to phone</p>
+              <h2>Share</h2>
+            </div>
+            <button class="primary" id="addFilesBtn">Choose Files</button>
+          </div>
+
+          <div class="drop-area">
+            <strong>Drop files here</strong>
+            <span>They will appear on your phone instantly.</span>
+          </div>
+
+          <div class="text-box">
+            <textarea id="outgoingText" placeholder="Text to copy on phone"></textarea>
+            <button class="secondary" id="shareTextBtn">Share Text</button>
+          </div>
+
+          <div class="queue-head">
+            <h3>Shared with phone</h3>
+            <span id="sharedCount">0</span>
+          </div>
+          <div class="item-list" id="sharedList"></div>
+        </section>
+
+        <section class="panel receive-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Phone to PC</p>
+              <h2>Received</h2>
+            </div>
+          </div>
+          <div class="transfer-strip" id="transferStrip"></div>
+          <div class="queue-head">
+            <h3>Session items</h3>
+            <span id="receivedCount">0</span>
+          </div>
+          <div class="item-list" id="receivedList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

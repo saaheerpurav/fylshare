@@ -1,0 +1,42 @@
+{
+  "name": "fylshare",
+  "version": "0.1.0",
+  "description": "Fast local Wi-Fi file and text sharing between a PC and phones.",
+  "main": "src/main/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "postinstall": "node node_modules/electron/install.js",
+    "check": "node --check src/main/main.cjs && node --check src/main/preload.cjs && node --check src/main/transfer-server.cjs",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "express": "^4.19.2",
+    "mime-types": "^2.1.35",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "local.fylshare.app",
+    "productName": "FylShare",
+    "asar": false,
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": "nsis"
+    }
+  }
+}

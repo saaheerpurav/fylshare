@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>FylShare</title>
+    <link rel="stylesheet" href="./phone.css">
+  </head>
+  <body>
+    <main class="phone-shell">
+      <header class="phone-header">
+        <div>
+          <p class="eyebrow" id="pcName">FylShare</p>
+          <h1>Transfer</h1>
+        </div>
+        <div class="status-pill" id="connectionState">Ready</div>
+      </header>
+
+      <nav class="tabs">
+        <button class="active" data-view="send">Send</button>
+        <button data-view="receive">Receive</button>
+      </nav>
+
+      <section class="view active" id="send">
+        <div class="panel">
+          <div class="button-grid">
+            <button class="choice" id="pickMedia">
+              <span>Photos & Videos</span>
+            </button>
+            <button class="choice" id="pickFiles">
+              <span>Files</span>
+            </button>
+          </div>
+
+          <input class="hidden" id="mediaInput" type="file" accept="image/*,video/*" multiple>
+          <input class="hidden" id="fileInput" type="file" multiple>
+
+          <div class="text-card">
+            <textarea id="textInput" placeholder="Paste text"></textarea>
+            <button class="primary" id="sendText">Send Text</button>
+          </div>
+        </div>
+
+        <div class="panel queue-panel">
+          <div class="section-title">
+            <h2>Sending</h2>
+            <button class="link-button" id="clearQueue">Clear</button>
+          </div>
+          <div class="queue" id="uploadQueue"></div>
+        </div>
+      </section>
+
+      <section class="view" id="receive">
+        <div class="panel">
+          <div class="section-title">
+            <h2>From PC</h2>
+            <button class="link-button" id="refreshList">Refresh</button>
+          </div>
+          <div class="receive-list" id="outgoingList"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./phone.js"></script>
+  </body>
+</html>
